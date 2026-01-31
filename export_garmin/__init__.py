@@ -96,8 +96,8 @@ def main():
             latest = exports[-1]
     
     # Get last exported activity day. Worst case, we overwrite a couple of activities.
-    startdate = latest + "T00:00:00.000000"
-    enddate = datetime.now().isoformat()
+    startdate = latest
+    enddate = datetime.now().strftime("%Y-%m-%d")
     print(f"Fetching activities from {latest}...")
     activities = api.get_activities_by_date(startdate, enddate)
     for activity in activities:
